@@ -190,9 +190,9 @@ head_revision=$(jq --exit-status --raw-output \
                 or .signature.signer.login == $author))
         | .oid
         | select(test("^[0-9a-f]{40}$"))' <<< "${response}") || {
-    printf 'GitHub did not create a verified Maintenance App commit.\n' >&2
-    exit 1
-}
+        printf 'GitHub did not create a verified Maintenance App commit.\n' >&2
+        exit 1
+    }
 author_identity=$(gh api "repos/${CONSUMER_REPOSITORY}/commits/${head_revision}" \
     --jq '[.author.login, .author.type, .commit.verification.verified] | join(" ")')
 if [[ ${author_identity} != "${APP_SLUG}[bot] Bot true" ]]; then

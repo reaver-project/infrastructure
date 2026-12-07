@@ -169,10 +169,10 @@ if [[ ${mode} == plan ]]; then
         --output json)
     expected_description="Central audit storage revision ${revision}; template ${template_sha256}"
     if [[ $(jq --raw-output '.StackName' <<< "${change_set}") != "${local_stack_name}" ||
-    $(jq --raw-output '.ChangeSetName' <<< "${change_set}") != "${change_set_name}" ||
-    $(jq --raw-output '.Status' <<< "${change_set}") != CREATE_COMPLETE ||
-    $(jq --raw-output '.ExecutionStatus' <<< "${change_set}") != AVAILABLE ||
-    $(jq --raw-output '.Description' <<< "${change_set}") != "${expected_description}" ]]; then
+        $(jq --raw-output '.ChangeSetName' <<< "${change_set}") != "${change_set_name}" ||
+        $(jq --raw-output '.Status' <<< "${change_set}") != CREATE_COMPLETE ||
+        $(jq --raw-output '.ExecutionStatus' <<< "${change_set}") != AVAILABLE ||
+        $(jq --raw-output '.Description' <<< "${change_set}") != "${expected_description}" ]]; then
         printf 'Refusing an unexpected or stale existing central-audit change set.\n' >&2
         exit 1
     fi
@@ -186,9 +186,9 @@ if [[ ${mode} == plan ]]; then
     }
     if [[ ${created_change_set} == false ]] &&
         [[ $(change_set_parameter InfrastructureRevision) != "${revision}" ||
-        $(change_set_parameter TemplateSha256) != "${template_sha256}" ||
-        $(change_set_parameter CiAccountId) != "${ci_account_id}" ||
-        $(change_set_parameter CiControlPlaneStackName) != "${ci_control_plane_stack_name}" ]]; then
+            $(change_set_parameter TemplateSha256) != "${template_sha256}" ||
+            $(change_set_parameter CiAccountId) != "${ci_account_id}" ||
+            $(change_set_parameter CiControlPlaneStackName) != "${ci_control_plane_stack_name}" ]]; then
         printf 'Refusing an existing central-audit change set with different parameters.\n' >&2
         exit 1
     fi
@@ -263,7 +263,7 @@ output_value()
         <<< "${stack_outputs}"
 }
 if [[ $(output_value InfrastructureRevision) != "${revision}" ||
-$(output_value TemplateSha256) != "${template_sha256}" ]]; then
+    $(output_value TemplateSha256) != "${template_sha256}" ]]; then
     printf 'Central audit stack outputs do not match the applied revision.\n' >&2
     exit 1
 fi

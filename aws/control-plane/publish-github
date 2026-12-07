@@ -102,7 +102,7 @@ stack_output()
 }
 
 if [[ $(stack_output ControlPlaneRevision) != "${revision}" ||
-$(stack_output ControlPlaneTemplateSha256) != "${template_sha256}" ]]; then
+    $(stack_output ControlPlaneTemplateSha256) != "${template_sha256}" ]]; then
     printf 'Refusing outputs from a control-plane stack built from another revision.\n' >&2
     exit 1
 fi
