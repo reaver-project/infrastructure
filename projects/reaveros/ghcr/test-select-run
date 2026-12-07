@@ -30,7 +30,7 @@ runs=$(jq --null-input \
 
 selected=$("${self_dir}/select-run" "${current_sha}" <<< "${runs}")
 if [[ $(jq --raw-output '.id' <<< "${selected}") != 14 ||
-$(jq --raw-output '.run_attempt' <<< "${selected}") != 2 ]]; then
+    $(jq --raw-output '.run_attempt' <<< "${selected}") != 2 ]]; then
     printf 'Publisher selected the wrong main CI run.\n' >&2
     exit 1
 fi

@@ -240,10 +240,10 @@ change_set=$(local_aws cloudformation describe-change-set \
     --output json)
 expected_description="AWS control plane revision ${revision}; template ${template_sha256}"
 if [[ $(jq --raw-output '.StackName' <<< "${change_set}") != "${control_plane_stack_name}" ||
-$(jq --raw-output '.ChangeSetName' <<< "${change_set}") != "${change_set_name}" ||
-$(jq --raw-output '.Status' <<< "${change_set}") != CREATE_COMPLETE ||
-$(jq --raw-output '.ExecutionStatus' <<< "${change_set}") != AVAILABLE ||
-$(jq --raw-output '.Description' <<< "${change_set}") != "${expected_description}" ]]; then
+    $(jq --raw-output '.ChangeSetName' <<< "${change_set}") != "${change_set_name}" ||
+    $(jq --raw-output '.Status' <<< "${change_set}") != CREATE_COMPLETE ||
+    $(jq --raw-output '.ExecutionStatus' <<< "${change_set}") != AVAILABLE ||
+    $(jq --raw-output '.Description' <<< "${change_set}") != "${expected_description}" ]]; then
     printf 'Refusing an unexpected or stale existing AWS control plane change set.\n' >&2
     exit 1
 fi
@@ -257,17 +257,17 @@ change_set_parameter()
 }
 if [[ ${created_change_set} == false ]] &&
     [[ $(change_set_parameter ControlPlaneRevision) != "${revision}" ||
-    $(change_set_parameter ControlPlaneTemplateSha256) != "${template_sha256}" ||
-    $(change_set_parameter GitHubDefaultBranch) != "${default_branch}" ||
-    $(change_set_parameter GitHubOidcImmutableRepository) != "${oidc_immutable_repository}" ||
-    $(change_set_parameter GitHubOidcPlanWorkflowReference) != "${plan_workflow_reference}" ||
-    $(change_set_parameter GitHubOidcDeployWorkflowReference) != "${deploy_workflow_reference}" ||
-    $(change_set_parameter GitHubOidcControlPlanePlanWorkflowReference) != "${control_plane_plan_workflow_reference}" ||
-    $(change_set_parameter GitHubOidcControlPlaneDeployWorkflowReference) != "${control_plane_deploy_workflow_reference}" ||
-    $(change_set_parameter DeploymentPlanAuditLogBucketName) != "${deployment_plan_audit_bucket}" ||
-    $(change_set_parameter GitHubOidcProviderArn) != "${oidc_provider_arn}" ||
-    $(change_set_parameter InfrastructureAccessAnalyzerArn) != "${access_analyzer_arn}" ||
-    $(change_set_parameter RunnerStackName) != "${runner_stack_name}" ]]; then
+        $(change_set_parameter ControlPlaneTemplateSha256) != "${template_sha256}" ||
+        $(change_set_parameter GitHubDefaultBranch) != "${default_branch}" ||
+        $(change_set_parameter GitHubOidcImmutableRepository) != "${oidc_immutable_repository}" ||
+        $(change_set_parameter GitHubOidcPlanWorkflowReference) != "${plan_workflow_reference}" ||
+        $(change_set_parameter GitHubOidcDeployWorkflowReference) != "${deploy_workflow_reference}" ||
+        $(change_set_parameter GitHubOidcControlPlanePlanWorkflowReference) != "${control_plane_plan_workflow_reference}" ||
+        $(change_set_parameter GitHubOidcControlPlaneDeployWorkflowReference) != "${control_plane_deploy_workflow_reference}" ||
+        $(change_set_parameter DeploymentPlanAuditLogBucketName) != "${deployment_plan_audit_bucket}" ||
+        $(change_set_parameter GitHubOidcProviderArn) != "${oidc_provider_arn}" ||
+        $(change_set_parameter InfrastructureAccessAnalyzerArn) != "${access_analyzer_arn}" ||
+        $(change_set_parameter RunnerStackName) != "${runner_stack_name}" ]]; then
     printf 'Refusing an existing AWS control plane change set with different parameters.\n' >&2
     exit 1
 fi

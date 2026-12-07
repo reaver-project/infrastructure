@@ -33,7 +33,7 @@ stack_output()
 
 template_sha256=$(sha256sum "${self_dir}/template.yaml" | cut -d ' ' -f 1)
 if [[ $(stack_output ControlPlaneRevision) != "${GITHUB_SHA}" ||
-$(stack_output ControlPlaneTemplateSha256) != "${template_sha256}" ]]; then
+    $(stack_output ControlPlaneTemplateSha256) != "${template_sha256}" ]]; then
     printf 'The deployed control plane does not match this source revision.\n' >&2
     exit 1
 fi

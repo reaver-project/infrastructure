@@ -83,7 +83,7 @@ stack=$(local_aws cloudformation describe-stacks \
     --output json)
 
 if [[ $(jq --raw-output '.StackStatus' <<< "${stack}") != UPDATE_COMPLETE ||
-$(jq --raw-output '.EnableTerminationProtection' <<< "${stack}") != true ]]; then
+    $(jq --raw-output '.EnableTerminationProtection' <<< "${stack}") != true ]]; then
     printf 'The permanent control-plane stack is not complete and protected.\n' >&2
     exit 1
 fi
@@ -98,7 +98,7 @@ stack_output()
 }
 
 if [[ $(stack_output ControlPlaneRevision) != "${revision}" ||
-$(stack_output ControlPlaneTemplateSha256) != "${template_sha256}" ]]; then
+    $(stack_output ControlPlaneTemplateSha256) != "${template_sha256}" ]]; then
     printf 'The deployed control plane does not match this repository revision.\n' >&2
     exit 1
 fi
@@ -110,7 +110,7 @@ central_audit_stack=$(aws --profile "${log_archive_profile}" \
     --query 'Stacks[0]' \
     --output json)
 if [[ ! $(jq --raw-output '.StackStatus' <<< "${central_audit_stack}") =~ ^(CREATE|UPDATE)_COMPLETE$ ||
-$(jq --raw-output '.EnableTerminationProtection' <<< "${central_audit_stack}") != true ]]; then
+    $(jq --raw-output '.EnableTerminationProtection' <<< "${central_audit_stack}") != true ]]; then
     printf 'The permanent central-audit stack is not complete and protected.\n' >&2
     exit 1
 fi
@@ -122,7 +122,7 @@ runner_stack=$(local_aws cloudformation describe-stacks \
     --query 'Stacks[0]' \
     --output json)
 if [[ ! $(jq --raw-output '.StackStatus' <<< "${runner_stack}") =~ ^(CREATE|UPDATE)_COMPLETE$ ||
-$(jq --raw-output '.EnableTerminationProtection' <<< "${runner_stack}") != true ]]; then
+    $(jq --raw-output '.EnableTerminationProtection' <<< "${runner_stack}") != true ]]; then
     printf 'The permanent runner stack is not complete and protected.\n' >&2
     exit 1
 fi

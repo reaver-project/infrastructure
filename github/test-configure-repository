@@ -119,9 +119,9 @@ first_fork_approval=$(grep --line-number --fixed-strings \
 first_environment=$(grep --line-number --fixed-strings \
     'repos/reaver-project/infrastructure/environments/aws-production' \
     "${GH_TEST_LOG}" | head -n 1 | cut -d: -f1)
-if ((first_infrastructure_profile >= first_infrastructure_ruleset || \
-    first_infrastructure_ruleset >= first_publication || \
-    first_publication >= first_fork_approval || \
+if ((first_infrastructure_profile >= first_infrastructure_ruleset ||
+    first_infrastructure_ruleset >= first_publication ||
+    first_publication >= first_fork_approval ||
     first_publication >= first_environment)); then
     printf 'Repository publication is not ordered between private and public policy.\n' >&2
     exit 1
